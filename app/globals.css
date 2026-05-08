@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #141414;
+    --bg-tertiary: #1f1f1f;
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --text-tertiary: #666666;
+
+    --accent-primary: #e50914;
+    --accent-secondary: #007bff;
+    --accent-success: #00c853;
+    --accent-warning: #ffab00;
+
+    --glass-bg: rgba(20, 20, 20, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-blur: 12px;
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 32px rgba(229, 9, 20, 0.3);
+
+    --gradient-hero: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0.9) 70%, rgba(10,10,10,1) 100%);
+    --gradient-card: linear-gradient(145deg, rgba(30,30,30,0.8), rgba(20,20,20,0.95));
+  }
+
+  body {
+    @apply bg-[#0f0f0f] text-gray-100 font-sans antialiased selection:bg-red-500/30;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-[#0f0f0f];
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-700 rounded-full hover:bg-gray-600 transition-colors;
+  }
+}
+
+@layer components {
+  .movie-card-hover {
+    @apply transition-all duration-300 ease-out hover:scale-105 hover:shadow-2xl hover:shadow-red-900/20 hover:z-10 cursor-pointer;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-gray-800 rounded-lg;
+  }
+
+  .glass-nav {
+    @apply bg-[#0f0f0f]/80 backdrop-blur-md border-b border-gray-800/50 sticky top-0 z-50;
+  }
+}
