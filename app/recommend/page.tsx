@@ -1,6 +1,8 @@
 import { Suspense } from 'react';
 import RecommendClient from './RecommendClient';
 
+export const dynamic = 'force-dynamic';
+
 export default function RecommendPage() {
   return (
     <Suspense
